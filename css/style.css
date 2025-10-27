@@ -1,0 +1,594 @@
+:root {
+  --color-fondo: #08080A; 
+  --color-fondo-secundario: #1A1A1E; 
+  --color-contenedores: #1C3A5A; 
+  --color-titulos: #F4F4F6; 
+  --color-subtitulos: #7E7E8A; 
+  --color-texto: #F4F4F6; 
+  --color-botones: #B6001B; 
+  --color-botones-hover: #D0001D; 
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* ESTRUCTURA GENERAL */
+.page {
+  display: grid;
+  grid-template-rows:"auto auto auto auto auto";
+  gap: 20px;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ---------- HEADER ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 15px 30px;
+  background-color: var(--color-fondo-secundario);
+}
+
+.logo {
+  width: 100%;
+  height: auto;
+  color: var(--color-titulos);
+}
+
+.logo img {
+  width: 600px;        
+  height: auto;
+}
+/* Bloque de la derecha (buscador, iconos y botones de idioma) */
+.top-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Alinea todo a la derecha */
+  gap: 8px;
+}
+
+/* Línea superior con buscador + iconos */
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Buscador */
+.search {
+  display: flex;
+  align-items: center;
+}
+
+.search input {
+  padding: 8px;
+  border: 1px solid var(--color-titulos);
+  border-radius: 5px 0 0 5px;
+  background-color: transparent;
+  color: var(--color-titulos);
+}
+
+.search button {
+  background-color: var(--color-botones);
+  color: white;
+  padding: 8px 8px 8px 8px;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.search button:hover {
+  background-color: var(--color-botones-hover);
+}
+
+/* Íconos sociales */
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socials button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-titulos);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.socials button:hover {
+  color: var(--color-botones-hover);
+}
+
+/* Botones de idioma (debajo de buscador e iconos) */
+.lang-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.lang-buttons button {
+  background-color: var(--color-botones);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.lang-buttons button:hover {
+  background-color: var(--color-botones-hover);
+}
+
+
+/* ---------- NAV ---------- */
+.nav {
+  background-color: var(--color-fondo-secundario);
+  padding: 10px 0;
+}
+
+.nav ul {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-evenly;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--color-titulos);
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: var(--color-botones-hover);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* Izquierda | Centro | Derecha */
+  gap: 20px;
+  padding: 20px;
+  align-items: center;
+}
+
+/* Hero izquierda */
+.hero-left img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero centro (video) */
+.video-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Hero derecha (crowdf) */
+.hero-right {
+  background-color: var(--color-contenedores);
+  border-radius: 10px;
+  padding: 20px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.hero-right img {
+  width: 400px;
+  height: 400px;
+}
+
+.hero-right h3 {
+  color: var(--color-titulos);
+  margin-bottom: 10px;
+}
+
+.hero-right p {
+  color: var(--color-subtitulos);
+  margin-bottom: 15px;
+}
+
+.hero-right button {
+  background-color: var(--color-botones);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.hero-right button:hover {
+  background-color: var(--color-botones-hover);
+}
+
+/* ---------- NOTICIAS ---------- */
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* izquierda | centro | derecha */
+  gap: 20px;
+  padding: 20px;
+  align-items: stretch;
+}
+
+/* Izquierda */
+.bccn {
+  background-color: var(--color-fondo-secundario);
+  border-radius: 10px;
+  padding: 20px;
+  padding-top: 10 px;
+  text-align: center;
+}
+
+.bccn button {
+  background-color: var(--color-botones);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.bccn button:hover {
+  background-color: var(--color-botones-hover);
+}
+
+.bccn img {
+  width: 300px;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Centro (noticias en fila) */
+.news-center {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.news-center .news-item {
+  flex: 1;
+  background-color: var(--color-fondo-secundario);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.news-center .news-item img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.news-center .news-item h3 {
+  margin-bottom: 10px;
+}
+
+.news-center .news-item p {
+  text-align: left;
+}
+
+/* Derecha */
+.crowdfunding {
+  background-color: var(--color-contenedores);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  display: grid;
+  align-content: center;
+}
+
+.crowdfunding h2 {
+  color: var(--color-titulos);
+  margin-bottom: 10px;
+}
+
+.crowdfunding p {
+  color: var(--color-subtitulos);
+  margin-bottom: 15px;
+}
+
+.crowdfunding button {
+  background-color: var(--color-botones);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.crowdfunding button:hover {
+  background-color: var(--color-botones-hover);
+}
+
+
+/* ---------- PATROCINADORES ---------- */
+.sponsors {
+  background-color: var(--color-contenedores);
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.sponsors h3 {
+  color: var(--color-titulos);
+  margin-bottom: 15px;
+}
+
+.sponsor-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  justify-content: center;
+}
+
+.sponsor {
+  display: inline-block;
+  text-decoration: none;
+  background-color: white;
+  color: var(--color-subtitulos);
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.sponsor:hover {
+  background-color: var(--color-botones);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+/* ---------- MEDIA QUERIES ---------- */
+
+/* ====== MÓVIL (máx. 480px) ====== */
+@media (max-width: 480px) {
+  /* Estructura general */
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* HEADER */
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .logo img {
+    width: 80%;
+    height: auto;
+  }
+
+  .top-right {
+    align-items: center;
+  }
+
+  .top-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lang-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* NAV */
+  .nav ul {
+    grid-auto-flow: row;
+    gap: 10px;
+    text-align: center;
+  }
+
+  /* HERO */
+ .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .hero-left img,
+  .hero-right img {
+    width: 90%;
+    height: auto;
+  }
+
+  .video-box {
+    width: 95%;
+    aspect-ratio: 16 / 9;
+    max-height: 300px;
+  }
+
+  .video-box iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* NOTICIAS */
+  .news-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .news-center {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bccn img {
+    width: 80%;
+    height: auto;
+  }
+
+  /* PATROCINADORES */
+  .sponsor-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ====== TABLET (481px a 1024px) ====== */
+@media (min-width: 481px) and (max-width: 1024px) {
+  /* Estructura general */
+  .page {
+    gap: 20px;
+  }
+
+  /* HEADER */
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .logo img {
+    width: 400px;
+    height: auto;
+  }
+
+  .top-right {
+    align-items: center;
+  }
+
+  .top-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .lang-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* NAV */
+  .nav ul {
+    grid-auto-flow: column;
+    justify-content: space-around;
+  }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    flex-direction: column; /* 🔹 Ahora todo en columna */
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  /* 🔹 Video ocupa todo el ancho arriba */
+  .video-box {
+    width: 90%;
+    aspect-ratio: 16 / 9;
+    max-height: 450px;
+    order: -1; /* Mueve el video arriba del todo */
+  }
+
+  .video-box iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-left img,
+  .hero-right img {
+    width: 80%;
+    height: auto;
+  }
+
+  .hero-right {
+    width: 90%;
+    text-align: center;
+    padding: 15px;
+  }
+
+  /* NOTICIAS */
+  .news-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .news-center {
+    flex-direction: column;
+  }
+
+  /* PATROCINADORES */
+  .sponsor-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ====== 🖥️ PC (más de 1024px) ====== */
+@media (min-width: 1025px) {
+  /* Mantiene el diseño original completo */
+  .page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  .logo img {
+    width: 600px;
+  }
+
+  .sponsor-row {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+
+
